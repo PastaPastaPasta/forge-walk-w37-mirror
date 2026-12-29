@@ -1,0 +1,31 @@
+# Mirrors github.com/PastaPastaPasta/forge-walk-w37 into Dash Forge (dash://E6XMocAWp4pcgZicQrGR7DYuWu3VWg74eAV1tw6mPH7Z/forge-walk-w37).
+# Made by the Forge mirror wizard; see docs/guides/mirror-a-github-repo.md in
+# PastaPastaPasta/dash-forge. The job never checks out or runs this repository's code.
+name: Forge mirror
+on:
+  push: { paths: ['.github/workflows/forge-mirror.yml'] }
+  schedule: [{ cron: '17 * * * *' }]     # hourly: follows the source
+  workflow_dispatch:
+concurrency: { group: forge-mirror, cancel-in-progress: false }
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: read, issues: read, pull-requests: read }
+    steps:
+      # The Action builds dg, git-remote-dash and forge-import from this same pinned commit
+      # (install: 'source'), the one the wizard's site runs. The first run compiles for
+      # several minutes; later runs reuse the Action's build cache.
+      - uses: PastaPastaPasta/dash-forge/action@0479090f31dd104e23f700d2cc712ce9d746074d
+        with:
+          repo: 'dash://E6XMocAWp4pcgZicQrGR7DYuWu3VWg74eAV1tw6mPH7Z/forge-walk-w37'
+          github-repo: 'PastaPastaPasta/forge-walk-w37'
+          i-have-the-rights: 'true'
+          network: 'testnet'
+          sync: 'code,releases'
+          storage-kind: 'platform'
+          cost-cap: '0.1'
+          install: 'source'
+        env:
+          DASH_FORGE_KEY: ${{ secrets.DASH_FORGE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
