@@ -16,7 +16,7 @@ jobs:
       # The Action builds dg, git-remote-dash and forge-import from this same pinned commit
       # (install: 'source'), the one the wizard's site runs. The first run compiles for
       # several minutes; later runs reuse the Action's build cache.
-      - uses: PastaPastaPasta/dash-forge/action@0479090f31dd104e23f700d2cc712ce9d746074d
+      - uses: PastaPastaPasta/dash-forge/action@17a622cb8f9484e65119695b9ce75881e2caa148
         with:
           repo: 'dash://E6XMocAWp4pcgZicQrGR7DYuWu3VWg74eAV1tw6mPH7Z/forge-walk-w37'
           github-repo: 'PastaPastaPasta/forge-walk-w37'
